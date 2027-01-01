@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 
@@ -23,37 +23,9 @@ jobs:
       - run: npm ci
       - run: npm run test:license
       - run: npm run build:web
-      - name: Add custom domain
-        run: echo "copycraft.looplooptech.com" > dist/CNAME
+      - run: npm run test:offline
       - uses: actions/upload-artifact@v4
         with:
           name: web-dist
           path: dist
           if-no-files-found: error
-
-  pages:
-    name: Deploy Pages
-    needs: web
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: dist
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4

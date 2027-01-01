@@ -13,7 +13,7 @@ CopyCraft 字帖工坊（以下简称“本应用”）包含或使用以下第�
 - 版权：Copyright (C) 1999 Arphic Technology Co., Ltd.
 - 完整许可证：[ARPHICPL.TXT](./ARPHICPL.TXT)
 
-本应用的笔顺查询和姓名字帖会从 jsDelivr / unpkg CDN 加载 `hanzi-writer-data@2.0.1`，并在界面或导出页中渲染派生笔画图形。使用或再分发相关数据时，请遵守 Arphic Public License 的署名、许可证保留和修改公开要求。
+本应用的笔顺查询和姓名字帖使用 `hanzi-writer-data@2.0.1`，其数据已随构建产物内联（`dist/hanzi-writer-data/`，含 Arphic 许可证文本），断网可用；开发模式仍会回退到 jsDelivr / unpkg CDN。使用或再分发相关数据时，请遵守 Arphic Public License 的署名、许可证保留和修改公开要求。
 
 ## 运行时依赖
 
@@ -23,9 +23,11 @@ CopyCraft 字帖工坊（以下简称“本应用”）包含或使用以下第�
 | [@aptabase/web](https://github.com/aptabase/aptabase-js) | MIT |
 | [docx](https://github.com/dolanmiu/docx) | MIT |
 | [hanzi-writer](https://github.com/chanind/hanzi-writer) | MIT |
+| [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) | Arphic Public License |
 | [html2canvas](https://github.com/niklasvh/html2canvas) | MIT |
 | [jsPDF](https://github.com/parallax/jsPDF) | MIT |
 | [lucide-react](https://github.com/lucide-icons/lucide) | ISC |
+| [lxgw-wenkai-webfont](https://github.com/chawyehsu/lxgw-wenkai-webfont) | OFL-1.1（字体） / MIT（webfont 包装） |
 | [pinyin-pro](https://github.com/zh-lx/pinyin-pro) | MIT |
 | [React](https://github.com/facebook/react) | MIT |
 | [React DOM](https://github.com/facebook/react) | MIT |
@@ -41,7 +43,7 @@ CopyCraft 字帖工坊（以下简称“本应用”）包含或使用以下第�
 
 ## 字体
 
-本应用不打包字体文件，界面使用操作系统提供的字体（如 Kaiti SC、STKaiti、PingFang SC、Bradley Hand 等）。系统字体的使用受操作系统许可约束，本应用不再分发字体软件本身。
+楷体（kaiti）默认内嵌 [LXGW WenKai](https://github.com/lxgw/LxgwWenKai)（霞鹜文楷）webfont 子集（OFL-1.1），随 `dist/` 一起分发，保证离线与跨平台渲染一致；其余字体仍回退到操作系统字体（如 Kaiti SC、STKaiti、PingFang SC、Bradley Hand 等），系统字体的使用受操作系统许可约束。
 
 ## 联系
 

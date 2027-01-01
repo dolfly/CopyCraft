@@ -184,7 +184,7 @@ const ko: Record<I18nKey, string> = {
   'inspector.description': '설명',
   'inspector.strokeQueryNote': '한자를 한 글자 입력하면 표준 필순 애니메이션을 볼 수 있습니다. “따라쓰기”를 누르면 마우스나 손가락으로 필순대로 쓸 수 있고, 틀리면 안내가 표시됩니다.',
   'inspector.tips': '팁',
-  'inspector.strokeDataNote': '필순 데이터는 오픈소스 hanzi-writer-data에서 가져옵니다. 처음 조회할 때 해당 한자 데이터를 불러오려면 네트워크 연결이 필요합니다.',
+  'inspector.strokeDataNote': '필순 데이터는 오픈소스 hanzi-writer-data에서 가져오며 앱에 포함되어 있어 오프라인에서도 사용할 수 있습니다.',
   'inspector.hint.hanzi': '한 줄에 한 세트의 내용을 입력하면 줄 전체에 자동으로 반복됩니다',
   'inspector.hint.hanziWords': '각 줄 “한자 단어1 단어2”. 한자와 단어를 함께 연습합니다',
   'inspector.hint.hanziParagraph': '문장을 입력하면 칸에 맞춰 자동으로 배치합니다. 한 줄이 한 문단이며 첫 줄 들여쓰기를 켤 수 있습니다',

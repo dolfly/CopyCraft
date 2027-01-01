@@ -29,7 +29,7 @@ const cn = (families: string[], fallback: string[] = CN_SERIF_FALLBACK) =>
   `${[...new Set([...families, ...fallback])].map(quoteFamily).join(', ')}, serif`;
 
 export const FONTS: FontDef[] = [
-  { id: 'kaiti', label: '楷体', group: '中文', stack: cn(['Kaiti SC']) },
+  { id: 'kaiti', label: '楷体', group: '中文', stack: cn(['LXGW WenKai', 'Kaiti SC']) },
   {
     id: 'xingkai',
     label: '行楷',

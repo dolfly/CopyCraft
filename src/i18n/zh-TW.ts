@@ -184,7 +184,7 @@ const zhTW: Record<I18nKey, string> = {
   'inspector.description': '說明',
   'inspector.strokeQueryNote': '輸入一個漢字，即可查看標準筆順動畫。點擊「描紅練習」，用滑鼠或手指依照筆順書寫，寫錯時會給予提示。',
   'inspector.tips': '小提示',
-  'inspector.strokeDataNote': '筆順資料來自開源專案 hanzi-writer-data，首次查詢需要連網載入對應漢字的資料。',
+  'inspector.strokeDataNote': '筆順資料來自開源專案 hanzi-writer-data，已隨應用本機打包，斷網可用。',
   'inspector.hint.hanzi': '每行一組內容，自動循環鋪滿整行',
   'inspector.hint.hanziWords': '每行「生字 詞語1 詞語2」，生字與組詞一起練',
   'inspector.hint.hanziParagraph': '輸入文字，依格子自動排版；每行一段，可設定首行縮排',

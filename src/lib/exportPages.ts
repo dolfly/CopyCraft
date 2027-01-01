@@ -1,7 +1,7 @@
 import html2canvas from 'html2canvas';
 import { tGlobal } from '../i18n';
 
-const CAPTURE_SCALE = 2;
+const CAPTURE_SCALE = 3;
 
 interface RestoreStyle {
   element: HTMLElement;

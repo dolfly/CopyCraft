@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { useApp } from './store/useApp';
+import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import './styles/app.css';
 import './styles/refresh.css';
 import './styles/theme.css';
