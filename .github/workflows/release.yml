@@ -6,17 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '发布 tag（如 v0.3.1）；留空则只打包，不发布'
+        description: '发布 tag（如 v0.4.1-fix.1）；留空则只打包，不发布'
         required: false
         type: string
-      prerelease:
-        description: '标记为预发布'
-        required: false
-        type: boolean
-        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -34,60 +29,36 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:web
+      - name: Package dist
+        run: |
+          VERSION="${TAG#v}"
+          (cd dist && zip -r "../CopyCraft-${VERSION}-web.zip" .)
+        env:
+          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
       - uses: actions/upload-artifact@v4
         with:
           name: web-dist
           path: dist
           if-no-files-found: error
-
-  desktop:
-    needs: web
-    uses: ./.github/workflows/build-desktop.yml
-    secrets: inherit
-    with:
-      artifact-path: |
-        release/*.dmg
-        release/*.pkg
-        release/*.zip
-        release/*.exe
-        release/*.AppImage
-        release/*.deb
-        release/*.blockmap
-        release/latest*.yml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-zip
+          path: CopyCraft-*-web.zip
+          if-no-files-found: error
 
   publish:
     name: Publish release assets
-    needs: desktop
+    needs: web
     if: github.event_name == 'release' || inputs.tag != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
-          pattern: desktop-*
+          name: web-zip
           path: release-assets
-          merge-multiple: true
-      - name: List assets
-        run: ls -lh release-assets
-      - name: Generate AppImage zsync metadata
-        env:
-          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
-        run: |
-          APPIMAGE=$(find release-assets -maxdepth 1 -name '*.AppImage' -print -quit)
-          if [ -z "$APPIMAGE" ]; then
-            echo "No AppImage found in release assets" >&2
-            exit 1
-          fi
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq zsync
-          NAME=$(basename "$APPIMAGE")
-          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${NAME}"
-          zsyncmake -u "$URL" -o "${APPIMAGE}.zsync" "$APPIMAGE"
-          ls -lh "${APPIMAGE}.zsync"
       - name: Compose release body
         env:
           TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
@@ -95,33 +66,19 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           BASE="https://github.com/${REPO}/releases/download/${TAG}"
-          PREV_TAG=$(git describe --tags --abbrev=0 --exclude "$TAG" HEAD 2>/dev/null || true)
           {
             echo "## Download"
             echo
-            echo "| Platform | Installer |"
+            echo "纯前端静态站（离线可用，含内联笔顺数据与楷体 webfont）。"
+            echo
+            echo "| Artifact | Download |"
             echo "| --- | --- |"
-            echo "| macOS (Apple Silicon) | [CopyCraft-${VERSION}-mac-arm64.pkg](${BASE}/CopyCraft-${VERSION}-mac-arm64.pkg) |"
-            echo "| macOS (Intel) | [CopyCraft-${VERSION}-mac-x64.pkg](${BASE}/CopyCraft-${VERSION}-mac-x64.pkg) |"
-            echo "| Windows (x64) | [CopyCraft-Setup-${VERSION}-x64.exe](${BASE}/CopyCraft-Setup-${VERSION}-x64.exe) |"
-            echo "| Linux (x64) | [AppImage](${BASE}/CopyCraft-${VERSION}-x86_64.AppImage) / [.deb](${BASE}/CopyCraft-${VERSION}-linux-amd64.deb) |"
-            if [ -n "$PREV_TAG" ]; then
-              CHANGES=$(git log --no-merges --reverse --format='- %s (%h)' "${PREV_TAG}..HEAD" | grep -E '^- (feat|fix|perf)(\(|:)' || true)
-              echo
-              echo "## What's Changed"
-              echo
-              if [ -n "$CHANGES" ]; then
-                echo "$CHANGES"
-                echo
-              fi
-              echo "**Full Changelog**: https://github.com/${REPO}/compare/${PREV_TAG}...${TAG}"
-            fi
+            echo "| Web 静态站 | [CopyCraft-${VERSION}-web.zip](${BASE}/CopyCraft-${VERSION}-web.zip) |"
           } > release-body.md
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
           target_commitish: ${{ github.sha }}
-          prerelease: ${{ github.event_name == 'release' && github.event.release.prerelease || inputs.prerelease }}
           draft: false
           body_path: release-body.md
           files: release-assets/**
