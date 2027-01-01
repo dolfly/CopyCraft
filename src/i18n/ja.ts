@@ -184,7 +184,7 @@ const ja: Record<I18nKey, string> = {
   'inspector.description': '説明',
   'inspector.strokeQueryNote': '漢字を1文字入力すると標準の筆順アニメーションを表示します。「なぞり練習」をクリックすると、マウスや指で筆順どおりに書け、間違えるとヒントが表示されます。',
   'inspector.tips': 'ヒント',
-  'inspector.strokeDataNote': '筆順データはオープンソースの hanzi-writer-data から取得しています。初回の検索時には、その漢字のデータを読み込むためネットワーク接続が必要です。',
+  'inspector.strokeDataNote': '筆順データはオープンソースの hanzi-writer-data から取得しています。アプリに同梱されているため、オフラインでも利用できます。',
   'inspector.hint.hanzi': '1行に1セットの内容を入力し、行全体に自動で繰り返します',
   'inspector.hint.hanziWords': '各行「漢字 単語1 単語2」。漢字と単語を一緒に練習します',
   'inspector.hint.hanziParagraph': '文章を入力すると、マスに合わせて自動レイアウトします。1行が1段落で、先頭行の字下げも可能です',

@@ -1,7 +1,7 @@
 {
   "name": "copycraft",
   "private": true,
-  "version": "0.4.1",
+  "version": "0.4.1-fix.1",
   "type": "module",
   "main": "electron/main.cjs",
   "desktopName": "copycraft.desktop",
@@ -41,6 +41,8 @@
     "docx": "^9.13.0",
     "electron-updater": "^6.8.11",
     "hanzi-writer": "^3.7.0",
+    "hanzi-writer-data": "^2.0.1",
+    "lxgw-wenkai-webfont": "^1.7.0",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
     "lucide-react": "^0.468.0",

@@ -184,7 +184,7 @@ const en: Record<I18nKey, string> = {
   'inspector.description': 'About',
   'inspector.strokeQueryNote': 'Type a Chinese character to see the standard stroke-order animation. Click “Trace practice” to write with a mouse or finger; mistakes are highlighted.',
   'inspector.tips': 'Tip',
-  'inspector.strokeDataNote': 'Stroke data comes from the open-source hanzi-writer-data project. The first lookup needs a network connection to load that character.',
+  'inspector.strokeDataNote': 'Stroke data comes from the open-source hanzi-writer-data project and is bundled locally, so it works offline.',
   'inspector.hint.hanzi': 'One set of content per line, repeated across the row automatically',
   'inspector.hint.hanziWords': 'Each line: “character word1 word2”; practise the character with its words',
   'inspector.hint.hanziParagraph': 'Enter text and let the grid lay it out; one paragraph per line with optional first-line indent',

@@ -185,7 +185,7 @@ const zhCN = {
   'inspector.description': '说明',
   'inspector.strokeQueryNote': '输入一个汉字，即可查看标准笔顺动画。点击「描红练习」，用鼠标或手指按照笔顺书写，写错时会给出提示。',
   'inspector.tips': '小提示',
-  'inspector.strokeDataNote': '笔顺数据来自开源项目 hanzi-writer-data，首次查询需要联网加载对应汉字的数据。',
+  'inspector.strokeDataNote': '笔顺数据来自开源项目 hanzi-writer-data，已随应用本地打包，断网可用。',
   'inspector.hint.hanzi': '每行一组内容，自动循环铺满整行',
   'inspector.hint.hanziWords': '每行「生字 词语1 词语2」，生字与组词一起练',
   'inspector.hint.hanziParagraph': '输入文字，按格子自动排版；每行一段，可设置首行缩进',
