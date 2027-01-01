@@ -34,7 +34,8 @@
     "license:fp": "node scripts/gen-license.cjs --local",
     "check:packaged-keys": "node scripts/check-packaged-keys.cjs",
     "test:license": "node --test tests/license.test.cjs",
-    "test:offline": "node --test tests/offline-data.test.cjs"
+    "test:offline": "node --test tests/offline-data.test.cjs",
+    "test:e2e": "node --test tests/e2e-offline.test.cjs"
   },
   "dependencies": {
     "@aptabase/electron": "^0.3.1",
